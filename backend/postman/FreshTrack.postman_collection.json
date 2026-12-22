@@ -1,0 +1,549 @@
+{
+  "info": {
+    "_postman_id": "a7c1f9c2-64b8-42c5-8c88-freshtrack-v1",
+    "name": "FreshTrack Smart Food Supply Chain API",
+    "description": "Complete Postman collection for FreshTrack backend (Express 5 + PostgreSQL + FastAPI ML Service).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "mlUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "farmerToken", "value": "" },
+    { "key": "transporterToken", "value": "" },
+    { "key": "warehouseToken", "value": "" },
+    { "key": "batchId", "value": "1" },
+    { "key": "batchCode", "value": "FT-TOMA-SEED-0001" },
+    { "key": "shipmentId", "value": "1" },
+    { "key": "alertId", "value": "1" },
+    { "key": "userId", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "0. System & Dashboard",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Auth & Users (RBAC)",
+      "item": [
+        {
+          "name": "Register Farmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) { pm.collectionVariables.set('token', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Sadia Akter\",\n  \"email\": \"sadia.farmer@freshtrack.com\",\n  \"password\": \"FreshTrack@123\",\n  \"role\": \"farmer\",\n  \"phone\": \"+8801711000099\",\n  \"organization\": \"Riverbend Organics\",\n  \"location\": \"Manikganj\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('adminToken', json.data.token);",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@freshtrack.com\",\n  \"password\": \"FreshTrack@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login (Farmer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('farmerToken', json.data.token);",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer@freshtrack.com\",\n  \"password\": \"FreshTrack@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login (Transporter)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('transporterToken', json.data.token);",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"transporter@freshtrack.com\",\n  \"password\": \"FreshTrack@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login (Warehouse Manager)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('warehouseToken', json.data.token);",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"warehouse@freshtrack.com\",\n  \"password\": \"FreshTrack@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "List All Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Toggle User Active Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/users/{{userId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Food Batches & QR Generation",
+      "item": [
+        {
+          "name": "Register Food Batch (Farmer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.batch?.id) {",
+                  "  pm.collectionVariables.set('batchId', String(json.data.batch.id));",
+                  "  pm.collectionVariables.set('batchCode', json.data.batch.batch_code);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{farmerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_name\": \"Organic Strawberries\",\n  \"food_type\": \"berries\",\n  \"variety\": \"Sweet Charlie\",\n  \"quantity\": 40,\n  \"unit\": \"kg\",\n  \"farm_origin\": \"Green Farm, Gazipur\",\n  \"harvest_date\": \"2026-12-22T06:00:00.000Z\",\n  \"expected_expiry_at\": \"2026-12-27T06:00:00.000Z\",\n  \"notes\": \"Pre-cooled immediately after harvest\"\n}"
+            },
+            "url": "{{baseUrl}}/api/batches"
+          }
+        },
+        {
+          "name": "List Batches (with filters)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/batches?status=in_transit&food_type=tomatoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "batches"],
+              "query": [
+                { "key": "status", "value": "in_transit" },
+                { "key": "food_type", "value": "tomatoes" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Batch Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/batches/{{batchId}}"
+          }
+        },
+        {
+          "name": "Update Batch Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{warehouseToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage\": \"in_warehouse\",\n  \"location\": \"FreshHub Cold Storage, Savar\",\n  \"temperature_c\": 2.2,\n  \"notes\": \"Checked in to Cold Room #2\"\n}"
+            },
+            "url": "{{baseUrl}}/api/batches/{{batchId}}/status"
+          }
+        },
+        {
+          "name": "Get Batch QR (JSON Data URL)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/batches/{{batchId}}/qr?format=json"
+          }
+        },
+        {
+          "name": "Get Batch QR (PNG Image)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/batches/{{batchId}}/qr?format=png"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. End-to-End Tracking",
+      "item": [
+        {
+          "name": "Get Batch Tracking Timeline",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/tracking/{{batchId}}"
+          }
+        },
+        {
+          "name": "Add Tracking Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{warehouseToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stage\": \"out_for_delivery\",\n  \"status\": \"out_for_delivery\",\n  \"location\": \"Dhaka Distribution Ring Road\",\n  \"temperature_c\": 2.5,\n  \"humidity_pct\": 90,\n  \"notes\": \"Dispatched for final retail delivery\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tracking/{{batchId}}/events"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Shipments & Temperature Logs",
+      "item": [
+        {
+          "name": "Create Shipment (Transporter)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.shipment?.id) {",
+                  "  pm.collectionVariables.set('shipmentId', String(json.data.shipment.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{transporterToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batch_id\": {{batchId}},\n  \"origin_location\": \"Green Farm, Gazipur\",\n  \"destination_location\": \"FreshHub Cold Storage, Savar\",\n  \"vehicle_number\": \"DHA-METRO-21-7710\",\n  \"driver_name\": \"Karim Hossain\",\n  \"status\": \"in_transit\",\n  \"expected_arrival_at\": \"2026-12-23T12:00:00.000Z\",\n  \"current_location\": \"Gazipur Bypass\",\n  \"latitude\": 23.9999,\n  \"longitude\": 90.4203,\n  \"notes\": \"Reefer cooling active at 2°C\"\n}"
+            },
+            "url": "{{baseUrl}}/api/shipments"
+          }
+        },
+        {
+          "name": "List Shipments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/shipments"
+          }
+        },
+        {
+          "name": "Get Shipment Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}"
+          }
+        },
+        {
+          "name": "Update Shipment Status & Location",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{transporterToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\",\n  \"current_location\": \"FreshHub Cold Storage, Savar\",\n  \"notes\": \"Handed over to cold warehouse manager\"\n}"
+            },
+            "url": "{{baseUrl}}/api/shipments/{{shipmentId}}"
+          }
+        },
+        {
+          "name": "Log Storage Temperature",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{warehouseToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batch_id\": {{batchId}},\n  \"shipment_id\": {{shipmentId}},\n  \"storage_type\": \"cold_warehouse\",\n  \"location\": \"FreshHub Cold Storage, Savar\",\n  \"temperature_c\": 9.5,\n  \"humidity_pct\": 89\n}"
+            },
+            "url": "{{baseUrl}}/api/temperature-logs"
+          }
+        },
+        {
+          "name": "Get Batch Temperature Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/batches/{{batchId}}/temperature-logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Public QR Code Scanning",
+      "item": [
+        {
+          "name": "Scan Batch QR (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/qr/{{batchCode}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. ML Shelf-Life Prediction",
+      "item": [
+        {
+          "name": "Estimate Shelf Life (Express -> FastAPI)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"food_type\": \"tomatoes\",\n  \"temperature\": 12.5,\n  \"transportation_time\": 8,\n  \"humidity\": 88,\n  \"hours_since_harvest\": 18\n}"
+            },
+            "url": "{{baseUrl}}/api/predictions/estimate"
+          }
+        },
+        {
+          "name": "Predict & Save for Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{warehouseToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/api/predictions/batch/{{batchId}}"
+          }
+        },
+        {
+          "name": "Get Batch Prediction History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/predictions/batch/{{batchId}}"
+          }
+        },
+        {
+          "name": "FastAPI ML Health (Direct)",
+          "request": {
+            "method": "GET",
+            "url": "{{mlUrl}}/health"
+          }
+        },
+        {
+          "name": "FastAPI Model Info (Direct)",
+          "request": {
+            "method": "GET",
+            "url": "{{mlUrl}}/model-info"
+          }
+        },
+        {
+          "name": "FastAPI Predict Shelf Life (Direct)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"food_type\": \"leafy_greens\",\n  \"temperature\": 3.0,\n  \"transportation_time\": 6.0,\n  \"humidity\": 92.0,\n  \"hours_since_harvest\": 12.0\n}"
+            },
+            "url": "{{mlUrl}}/predict-shelf-life"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Automated Alerts",
+      "item": [
+        {
+          "name": "Run Alert Checks Now (Admin/Warehouse)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/api/alerts/run-checks"
+          }
+        },
+        {
+          "name": "List Unresolved Alerts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.alerts?.length > 0) {",
+                  "  pm.collectionVariables.set('alertId', String(json.data.alerts[0].id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts?unresolved=true"
+          }
+        },
+        {
+          "name": "Mark Alert as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/alerts/{{alertId}}/read"
+          }
+        },
+        {
+          "name": "Resolve Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{warehouseToken}}" }],
+            "url": "{{baseUrl}}/api/alerts/{{alertId}}/resolve"
+          }
+        }
+      ]
+    }
+  ]
+}

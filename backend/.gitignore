@@ -1,7 +1,27 @@
+# Environment files
 .env
 .env.*
+!.env.example
+
+# Dependencies & virtual environments
 node_modules/
 venv/
 .venv/
+
+# Python cache & compiled files
 __pycache__/
+*.py[cod]
 *.pyc
+
+# ML model artifacts & metrics
+*.joblib
+*.pkl
+ml_service/models/*.joblib
+ml_service/models/*.pkl
+ml_service/models/metrics.json
+
+# Build, logs & test outputs
+dist/
+build/
+coverage/
+*.log
