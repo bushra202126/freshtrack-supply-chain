@@ -1,3 +1,8 @@
+/**
+ * Automated alert engine: evaluates delayed shipments, approaching expiry
+ * windows, temperature excursions, and low freshness scores while preventing
+ * duplicate active unresolved alerts.
+ */
 const db = require('../config/db');
 const env = require('../config/env');
 const { isTemperatureSafe } = require('../config/foodThresholds');

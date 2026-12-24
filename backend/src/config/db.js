@@ -1,3 +1,6 @@
+/**
+ * PostgreSQL connection pool supporting both local Postgres and Neon SSL.
+ */
 const { Pool } = require('pg');
 const env = require('./env');
 

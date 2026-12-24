@@ -1,3 +1,7 @@
+/**
+ * Starts the FreshTrack Express HTTP server, initializes the background alert
+ * cron job, and handles graceful shutdown signals.
+ */
 const app = require('./app');
 const env = require('./config/env');
 const db = require('./config/db');

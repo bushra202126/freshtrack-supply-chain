@@ -1,3 +1,6 @@
+/**
+ * Batches controller: registers food batches with QR codes, filters batches, and updates stages.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const { normalizeFoodType, getFoodThreshold, isTemperatureSafe } = require('../config/foodThresholds');

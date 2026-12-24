@@ -1,3 +1,6 @@
+/**
+ * Public QR scan controller: serves safe batch origin, journey, and freshness data without auth.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const { getFoodThreshold } = require('../config/foodThresholds');

@@ -1,3 +1,6 @@
+/**
+ * Alerts controller: lists alerts, marks read/resolved, and triggers on-demand alert scans.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const alertService = require('../services/alertService');

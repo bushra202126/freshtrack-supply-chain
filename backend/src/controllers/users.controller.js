@@ -1,3 +1,6 @@
+/**
+ * Admin users controller: lists accounts, creates users, and toggles active status.
+ */
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');

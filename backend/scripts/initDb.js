@@ -1,3 +1,7 @@
+/**
+ * CLI database initializer: applies sql/schema.sql and optionally runs sql/seed.sql
+ * while generating scannable QR data URLs for seeded batches.
+ */
 const fs = require('fs');
 const path = require('path');
 const db = require('../config/db');

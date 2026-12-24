@@ -1,3 +1,6 @@
+/**
+ * Scope 2 — Food batch registration, filtering, stage status updates, and QR PNG/JSON routes.
+ */
 const express = require('express');
 const { z } = require('zod');
 const batchesController = require('../controllers/batches.controller');

@@ -1,3 +1,6 @@
+/**
+ * Operational HTTP error class carrying status code and optional validation details.
+ */
 class ApiError extends Error {
   constructor(statusCode, message, details = null) {
     super(message);

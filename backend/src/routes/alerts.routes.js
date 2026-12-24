@@ -1,3 +1,6 @@
+/**
+ * Scope 7 — Automated spoilage, temperature excursion, and delay alert routes.
+ */
 const express = require('express');
 const { z } = require('zod');
 const alertsController = require('../controllers/alerts.controller');

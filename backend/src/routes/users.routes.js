@@ -1,3 +1,6 @@
+/**
+ * Scope 1 — Admin user management routes (RBAC restricted to 'admin').
+ */
 const express = require('express');
 const { z } = require('zod');
 const usersController = require('../controllers/users.controller');

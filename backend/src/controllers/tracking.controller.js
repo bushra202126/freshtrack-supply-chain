@@ -1,3 +1,6 @@
+/**
+ * Tracking controller: reads batch journeys and records supply chain handoff events.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const { isTemperatureSafe } = require('../config/foodThresholds');

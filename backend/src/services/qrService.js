@@ -1,3 +1,7 @@
+/**
+ * QR code generation service: builds tracking URL payloads and generates PNG
+ * buffers or base64 data URLs using the qrcode library.
+ */
 const QRCode = require('qrcode');
 const env = require('../config/env');
 

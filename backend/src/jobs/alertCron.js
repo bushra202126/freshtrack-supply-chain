@@ -1,3 +1,6 @@
+/**
+ * Periodic node-cron job running automated alert checks (default every 15 min).
+ */
 const cron = require('node-cron');
 const env = require('../config/env');
 const alertService = require('../services/alertService');

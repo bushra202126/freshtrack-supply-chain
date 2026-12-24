@@ -1,3 +1,7 @@
+/**
+ * Express 5 404 handler and centralized error serializer (handles ApiError,
+ * Zod validation errors, JWT failures, and PostgreSQL error codes).
+ */
 const env = require('../config/env');
 const ApiError = require('../utils/apiError');
 

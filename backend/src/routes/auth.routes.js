@@ -1,3 +1,6 @@
+/**
+ * Scope 1 — Authentication routes: self-registration, login, and profile lookup.
+ */
 const express = require('express');
 const { z } = require('zod');
 const authController = require('../controllers/auth.controller');

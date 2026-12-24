@@ -1,3 +1,6 @@
+/**
+ * Generates unique human-readable food batch codes and random QR scan tokens.
+ */
 const crypto = require('crypto');
 
 function generateBatchCode(foodType = 'FOOD') {

@@ -1,3 +1,6 @@
+/**
+ * Scope 6 — ML shelf-life estimation and batch prediction history routes.
+ */
 const express = require('express');
 const { z } = require('zod');
 const predictionsController = require('../controllers/predictions.controller');

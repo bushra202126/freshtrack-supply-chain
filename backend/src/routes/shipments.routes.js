@@ -1,3 +1,6 @@
+/**
+ * Scope 4 — Transportation shipment creation, filtering, and delivery/location updates.
+ */
 const express = require('express');
 const { z } = require('zod');
 const shipmentsController = require('../controllers/shipments.controller');

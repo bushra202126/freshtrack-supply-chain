@@ -1,3 +1,6 @@
+/**
+ * Scope 5 — Public read-only QR code scanning routes (no authentication required).
+ */
 const express = require('express');
 const { z } = require('zod');
 const qrController = require('../controllers/qr.controller');

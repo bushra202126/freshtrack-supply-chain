@@ -1,3 +1,6 @@
+/**
+ * Dashboard controller: aggregates batch, shipment, alert, and freshness metrics.
+ */
 const db = require('../config/db');
 const mlService = require('../services/mlService');
 

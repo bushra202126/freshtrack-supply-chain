@@ -1,3 +1,7 @@
+/**
+ * JWT authentication middleware: verifies Bearer tokens and loads the active
+ * user record from PostgreSQL onto req.user.
+ */
 const db = require('../config/db');
 const { verifyAccessToken } = require('../utils/jwt');
 const ApiError = require('../utils/apiError');

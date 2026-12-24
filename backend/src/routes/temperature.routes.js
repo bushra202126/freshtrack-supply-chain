@@ -1,3 +1,6 @@
+/**
+ * Scope 4 — Storage and transit temperature logging routes.
+ */
 const express = require('express');
 const { z } = require('zod');
 const temperatureController = require('../controllers/temperature.controller');

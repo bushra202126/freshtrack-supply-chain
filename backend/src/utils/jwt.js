@@ -1,3 +1,6 @@
+/**
+ * JWT sign and verify helpers for user authentication tokens.
+ */
 const jwt = require('jsonwebtoken');
 const env = require('../config/env');
 

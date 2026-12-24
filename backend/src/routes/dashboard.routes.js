@@ -1,3 +1,6 @@
+/**
+ * Scope 7 — Dashboard summary metrics endpoint (batches, shipments, alerts, freshness).
+ */
 const express = require('express');
 const dashboardController = require('../controllers/dashboard.controller');
 const { authenticate } = require('../middleware/auth');

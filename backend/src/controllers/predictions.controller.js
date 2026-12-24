@@ -1,3 +1,6 @@
+/**
+ * Predictions controller: runs stateless estimates and stores batch shelf-life predictions.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const mlService = require('../services/mlService');

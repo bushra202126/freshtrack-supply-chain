@@ -1,3 +1,6 @@
+/**
+ * Shipments controller: manages vehicle dispatch, delivery updates, and tracking sync.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const mlService = require('../services/mlService');

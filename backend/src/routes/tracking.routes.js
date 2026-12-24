@@ -1,3 +1,6 @@
+/**
+ * Scope 3 — End-to-end farm-to-retail tracking timeline routes.
+ */
 const express = require('express');
 const { z } = require('zod');
 const trackingController = require('../controllers/tracking.controller');

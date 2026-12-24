@@ -1,3 +1,6 @@
+/**
+ * Auth controller: handles user registration, bcrypt login, and current profile.
+ */
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 const { signAccessToken } = require('../utils/jwt');

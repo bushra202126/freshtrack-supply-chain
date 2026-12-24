@@ -1,3 +1,6 @@
+/**
+ * Temperature controller: records cold-chain readings, flags excursions, and updates ML predictions.
+ */
 const db = require('../config/db');
 const ApiError = require('../utils/apiError');
 const { isTemperatureSafe, getFoodThreshold } = require('../config/foodThresholds');

@@ -1,3 +1,6 @@
+/**
+ * Centralized environment configuration loader with safe defaults.
+ */
 const path = require('path');
 const dotenv = require('dotenv');
 

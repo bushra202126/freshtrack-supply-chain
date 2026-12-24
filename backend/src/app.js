@@ -1,3 +1,8 @@
+/**
+ * Express 5 application entrypoint: configures security middleware, CORS,
+ * health diagnostics, all 10 domain API routers, optional static frontend serving,
+ * and unified 404/error handling.
+ */
 const path = require('path');
 const express = require('express');
 const cors = require('cors');

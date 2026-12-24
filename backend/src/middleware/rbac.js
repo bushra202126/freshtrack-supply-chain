@@ -1,3 +1,7 @@
+/**
+ * Role-based access control (RBAC) middleware: restricts route access to
+ * specified supply chain roles.
+ */
 const ApiError = require('../utils/apiError');
 
 function authorize(...allowedRoles) {

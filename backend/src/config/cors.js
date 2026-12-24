@@ -1,3 +1,6 @@
+/**
+ * CORS allowlist configuration for Live Server, Vite, and Postman clients.
+ */
 const env = require('./env');
 
 const corsOptions = {
