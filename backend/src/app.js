@@ -67,7 +67,8 @@ app.get('/api/health', async (req, res) => {
     },
     ml_service: {
       available: mlInfo.available,
-      model_version: mlInfo.model_version || null
+      model_version: mlInfo.model_version || null,
+      url: env.ML_SERVICE_URL
     }
   });
 });
@@ -86,6 +87,12 @@ app.use('/api/dashboard', dashboardRoutes);
 if (env.SERVE_FRONTEND) {
   const frontendDir = path.resolve(__dirname, '../../frontend');
   app.use(express.static(frontendDir));
+} else {
+  const consoleDir = path.resolve(__dirname, 'public');
+  app.use('/console', express.static(consoleDir));
+  app.get('/', (req, res) => {
+    res.sendFile('index.html', { root: consoleDir });
+  });
 }
 
 // Express 5 compatible 404 catch-all (no bare '*' route)

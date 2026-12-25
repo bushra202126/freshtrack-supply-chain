@@ -6,8 +6,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "start:all": "node scripts/startAll.js",
+    "start:full": "node scripts/startAll.js --with-frontend",
     "db:init": "node scripts/initDb.js",
     "db:seed": "node scripts/initDb.js --seed",
+    "db:ensure": "node scripts/initDb.js --seed-if-empty",
     "test": "node --test tests/*.test.js"
   },
   "keywords": [

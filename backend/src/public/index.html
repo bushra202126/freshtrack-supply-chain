@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshTrack Supply Chain — Faculty Evaluation Console</title>
+    <link rel="stylesheet" href="/console/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>FreshTrack Supply Chain — Backend Console</h1>
+        <p>Express 5 + PostgreSQL + FastAPI Random Forest ML Evaluation Portal</p>
+      </div>
+      <div class="badges">
+        <span id="db-badge" class="badge badge-muted">DB: Checking...</span>
+        <span id="ml-badge" class="badge badge-muted">ML: Checking...</span>
+        <a class="btn-link" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">
+          FastAPI Swagger Docs
+        </a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1. 1-Click Demo Role Login (RBAC)</h2>
+        <p class="hint">Click any role below to sign in with seeded credentials (<code>FreshTrack@123</code>):</p>
+        <div class="btn-row">
+          <button type="button" data-login="admin@freshtrack.com">Admin</button>
+          <button type="button" data-login="farmer@freshtrack.com">Farmer</button>
+          <button type="button" data-login="transporter@freshtrack.com">Transporter</button>
+          <button type="button" data-login="warehouse@freshtrack.com">Warehouse</button>
+          <button type="button" data-login="shop@freshtrack.com">Shop Owner</button>
+        </div>
+        <div id="auth-status" class="status-box">Not logged in yet.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. ML Shelf-Life Prediction (FastAPI)</h2>
+        <form id="ml-form" class="form-grid">
+          <label>
+            Food Type
+            <select id="ml-food">
+              <option value="tomatoes">tomatoes</option>
+              <option value="leafy_greens">leafy_greens</option>
+              <option value="berries">berries</option>
+              <option value="milk_dairy">milk_dairy</option>
+              <option value="fish_seafood">fish_seafood</option>
+              <option value="poultry_meat">poultry_meat</option>
+              <option value="potatoes">potatoes</option>
+              <option value="apples">apples</option>
+              <option value="bananas">bananas</option>
+              <option value="rice_grains">rice_grains</option>
+            </select>
+          </label>
+          <label>
+            Temp (°C)
+            <input id="ml-temp" type="number" step="0.1" value="12.5" required />
+          </label>
+          <label>
+            Transit Hours
+            <input id="ml-transit" type="number" step="0.5" value="8" required />
+          </label>
+          <label>
+            Humidity (%)
+            <input id="ml-humidity" type="number" step="1" value="88" required />
+          </label>
+          <button type="submit" class="primary">Run ML Prediction</button>
+        </form>
+        <p class="hint">Requires login token (click any role in Card 1 first).</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Public QR Code Scanner (No Login Required)</h2>
+        <form id="qr-form" class="inline-form">
+          <input id="qr-code-input" type="text" value="FT-TOMA-SEED-0001" placeholder="Batch code e.g. FT-TOMA-SEED-0001" />
+          <button type="submit" class="primary">Scan QR</button>
+        </form>
+        <div class="btn-row">
+          <button type="button" data-quick="dashboard">Dashboard Summary</button>
+          <button type="button" data-quick="batches">List Batches</button>
+          <button type="button" data-quick="alerts">Open Alerts</button>
+          <button type="button" data-quick="qr-img">Preview Batch #1 QR PNG</button>
+        </div>
+        <div id="qr-preview-wrap" class="qr-preview hidden">
+          <img id="qr-preview-img" alt="Batch QR Code" />
+        </div>
+      </section>
+
+      <section class="card full-width">
+        <div class="output-header">
+          <h2>Live API Response</h2>
+          <button type="button" id="refresh-health">Refresh Health</button>
+        </div>
+        <pre id="output">Loading system health...</pre>
+      </section>
+    </main>
+
+    <script src="/console/console.js" defer></script>
+  </body>
+</html>

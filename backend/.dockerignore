@@ -1,0 +1,8 @@
+node_modules
+.env
+.env.*
+ml_service/.venv
+ml_service/__pycache__
+ml_service/models/*.joblib
+ml_service/models/metrics.json
+npm-debug.log

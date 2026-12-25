@@ -4,6 +4,56 @@ Node.js (**Express 5**) + **PostgreSQL** REST API and **Python FastAPI + Scikit-
 
 ---
 
+## Fastest Way for Faculty to Run (1 Step)
+
+Choose either **Option A** (Direct Run — double-click / 1 command) or **Option B** (Docker — zero local Postgres/Python setup).
+
+### Option A — 1-Click / 1-Command Run (No Docker)
+
+- **Windows:** Double-click **[start.bat](start.bat)** (inside `backend/`), or run in terminal:
+  ```cmd
+  cd backend
+  start.bat
+  ```
+- **macOS / Linux:**
+  ```bash
+  cd backend
+  chmod +x start.sh && ./start.sh
+  ```
+- *(Or run `node scripts/startAll.js` — add `--with-frontend` to also launch the React frontend.)*
+
+**What `start.bat` / `start.sh` does automatically:**
+1. Creates `backend/.env` from `.env.example` if missing *(set your PostgreSQL or Neon `DATABASE_URL` there if not using default local Postgres)*.
+2. Installs Node packages (`node_modules/`) if missing.
+3. Creates Python `.venv`, installs ML packages (`requirements.txt`), and trains the Random Forest model (`train_model.py`) if missing.
+4. Applies `sql/schema.sql` + seeds demo data (`sql/seed.sql`) if PostgreSQL is reachable and empty.
+5. Starts **both** the FastAPI ML service (`:8000`) and Express API (`:5000`) together in one terminal.
+
+### Option B — Zero-Config Docker Compose (PostgreSQL + ML + API)
+
+If Docker Desktop is installed, run **one command** inside `backend/` (no `.env`, no local PostgreSQL, no Python setup needed):
+
+```bash
+cd backend
+docker compose up --build
+```
+
+### Once Running — Open in Browser
+
+- **Live Evaluation Console:** http://localhost:5000 *(1-click login for all 5 roles, live QR scan + image preview, ML shelf-life estimator, dashboard & alerts)*
+- **FastAPI ML Swagger Docs:** http://127.0.0.1:8000/docs
+- **API Health Check:** http://localhost:5000/api/health
+- **Postman Collection:** [postman/FreshTrack.postman_collection.json](postman/FreshTrack.postman_collection.json)
+
+**Seeded Demo Accounts (password for all: `FreshTrack@123`):**
+- `admin@freshtrack.com` (`admin`)
+- `farmer@freshtrack.com` (`farmer`)
+- `transporter@freshtrack.com` (`transporter`)
+- `warehouse@freshtrack.com` (`warehouse_manager`)
+- `shop@freshtrack.com` (`shop_owner`)
+
+---
+
 ## Faculty Review Map (Requirements → Code → Endpoints)
 
 | # | Project Scope | Route & Controller | Services / ML / SQL | Key Endpoints |
@@ -31,6 +81,10 @@ Node.js (**Express 5**) + **PostgreSQL** REST API and **Python FastAPI + Scikit-
 
 ```text
 backend/
+├── start.bat            # Windows 1-click launcher (starts ML + API + DB setup)
+├── start.sh             # macOS/Linux 1-command launcher
+├── docker-compose.yml   # Zero-config Postgres + FastAPI ML + Express API stack
+├── Dockerfile           # Express API container
 ├── src/
 │   ├── config/          # Environment loader, PostgreSQL pool, CORS, food temperature thresholds
 │   ├── middleware/      # JWT auth, RBAC role authorization, Zod validation, Express 5 error handler
@@ -39,14 +93,17 @@ backend/
 │   ├── services/        # QR generator, FastAPI ML integration, automated alert engine
 │   ├── jobs/            # Periodic node-cron alert checks (every 15 minutes)
 │   ├── utils/           # Batch code & QR token generator, JWT helper, ApiError class
+│   ├── public/          # Faculty Live Evaluation Console served at http://localhost:5000
 │   ├── app.js           # Express 5 app setup, /api/health, route mounting, 404 handler
 │   └── server.js        # HTTP server bootstrap & graceful shutdown
 ├── sql/
 │   ├── schema.sql       # 7 normalized PostgreSQL tables, indexes, triggers
 │   └── seed.sql         # Demo users (all 5 roles), batches, shipments, temp logs, predictions, alerts
 ├── scripts/
-│   └── initDb.js        # Applies schema.sql, optional seed.sql, and generates batch QR data URLs
+│   ├── initDb.js        # Applies schema.sql, optional seed.sql, and generates batch QR data URLs
+│   └── startAll.js      # Cross-platform launcher used by start.bat, start.sh, and npm run start:all
 ├── ml_service/
+│   ├── Dockerfile       # FastAPI ML container
 │   ├── main.py          # FastAPI endpoints: /health, /model-info, /predict-shelf-life
 │   ├── train_model.py   # Synthetic dataset generator + RandomForestRegressor training & metrics
 │   ├── data/            # Generated shelf_life_dataset.csv (5,000 samples)
@@ -61,86 +118,14 @@ backend/
 └── package.json
 ```
 
-*(Running `train_model.py` automatically creates `ml_service/models/shelf_life_rf.joblib` and `ml_service/models/metrics.json`, which are excluded from Git via `.gitignore`.)*
+*(Running `train_model.py` generates `ml_service/models/shelf_life_rf.joblib` and `ml_service/models/metrics.json`, which are excluded from Git via `.gitignore`.)*
 
 ---
 
-## Database Schema ([sql/schema.sql](sql/schema.sql))
-
-1. **`users`** — User accounts, hashed passwords, RBAC `role`, active status (`is_active`).
-2. **`food_batches`** — Harvested food batches, unique `batch_code` / `qr_token`, lifecycle stage, latest location & temperature, QR payload & data URL.
-3. **`shipments`** — Carrier/vehicle assignments, origin/destination, GPS coordinates, expected vs actual arrival timestamps.
-4. **`tracking_events`** — Chronological farm-to-shop audit trail of every custody handoff, status change, and temperature reading.
-5. **`temperature_logs`** — Storage/transit temperature and humidity readings with `is_within_safe_range` flags.
-6. **`shelf_life_predictions`** — ML predictions (`ml_random_forest` or `fallback_rule`), remaining hours/days, predicted expiry, freshness score (`0–100`), and freshness status.
-7. **`alerts`** — Deduplicated active alerts (`delayed_shipment`, `approaching_expiry`, `temperature_excursion`, `low_freshness`) with read/resolve workflow.
-
----
-
-## ML Shelf-Life Model ([ml_service/train_model.py](ml_service/train_model.py))
-
-- **Algorithm:** `RandomForestRegressor` pipeline (`150` trees) with `OneHotEncoder(handle_unknown="ignore")` over `food_type`, `temperature`, `transportation_time`, `humidity`, and `hours_since_harvest`.
-- **Dataset:** 5,000-row realistic spoilage dataset across 10 food categories saved at `ml_service/data/shelf_life_dataset.csv`.
-- **Evaluation Metrics:**
-  - **Train:** MAE `12.18h` | RMSE `28.09h` | R² `0.9993`
-  - **Test:** MAE `27.42h` | RMSE `58.75h` | R² `0.9970`
-
----
-
-## Quick Start
-
-### 1. Environment Setup
+## Automated Tests
 
 ```bash
 cd backend
-cp .env.example .env
+npm test
 ```
-
-Set `DATABASE_URL` (local PostgreSQL or Neon connection string), `DB_SSL` (`true` for Neon, `false` for local), and `JWT_SECRET`.
-
-### 2. Initialize & Seed PostgreSQL
-
-```bash
-npm install
-npm run db:seed
-```
-
-**Seeded Demo Accounts (password for all: `FreshTrack@123`):**
-- `admin@freshtrack.com` (`admin`)
-- `farmer@freshtrack.com` (`farmer`)
-- `transporter@freshtrack.com` (`transporter`)
-- `warehouse@freshtrack.com` (`warehouse_manager`)
-- `shop@freshtrack.com` (`shop_owner`)
-
-### 3. Train & Run the FastAPI ML Service
-
-```bash
-cd ml_service
-python -m venv .venv
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python train_model.py
-uvicorn main:app --host 127.0.0.1 --port 8000
-```
-
-### 4. Start the Express API Server
-
-```bash
-cd backend
-npm run dev
-```
-
-- Express API: `http://localhost:5000` (`GET /api/health`)
-- FastAPI ML Service: `http://127.0.0.1:8000` (`GET /health`, `GET /model-info`)
-
----
-
-## Verification & Testing
-
-- **Automated Node Tests (Unit + Express 5 Integration):**
-  ```bash
-  cd backend
-  npm test
-  ```
-- **Postman Collection:** Import [postman/FreshTrack.postman_collection.json](postman/FreshTrack.postman_collection.json) to test every endpoint end-to-end with automatic JWT token and ID capture.
+*(In Windows PowerShell if `npm` script execution is restricted, use `npm.cmd test` or double-click `start.bat`.)*

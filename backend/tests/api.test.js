@@ -373,6 +373,16 @@ describe('FreshTrack Express 5 API Integration Tests (Mocked DB)', () => {
     assert.equal(tempBody.data.safe_range_check.is_within_safe_range, false);
   });
 
+  it('serves Faculty Evaluation Console at / and console assets', async () => {
+    const htmlRes = await fetch(`${baseUrl}/`);
+    assert.equal(htmlRes.status, 200);
+    const html = await htmlRes.text();
+    assert.match(html, /FreshTrack Supply Chain/);
+
+    const jsRes = await fetch(`${baseUrl}/console/console.js`);
+    assert.equal(jsRes.status, 200);
+  });
+
   it('returns Express 5 404 JSON for unknown routes', async () => {
     const res = await fetch(`${baseUrl}/api/non-existent-endpoint`);
     assert.equal(res.status, 404);
